@@ -11,8 +11,9 @@ pipeline {
     }
   }
   steps {
-    echo 'building the application...'
-  }
+  echo 'building the application...'
+  echo "version: ${NEW_VERSION}"
+}
 }
 stage('Test') {
   steps {
