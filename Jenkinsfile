@@ -1,12 +1,14 @@
 pipeline {
   agent any
-
-  stages {
-   stage('Build') {
-  steps {
-  echo 'building the application...'
-  echo "version: ${NEW_VERSION}"
+tools {
+  maven 'Maven'
 }
+  stages {
+stage('Build') {
+  steps {
+    echo "Building the application..."
+    sh 'mvn package'
+  }
 }
 stage('Test') {
   steps {
