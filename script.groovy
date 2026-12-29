@@ -16,7 +16,7 @@ def buildImage() {
 
 def deployApp() {
     echo 'deploying the application...'
-    withCredentials([usernamePassword(credentialsId: 'dockerHub-credentials', passwordVariable: 'PASS', usernameVariable: 'USER')]) {
+    withCredentials([usernamePassword(credentialsId: 'Dockerhub-Credentials', passwordVariable: 'PASS', usernameVariable: 'USER')]) {
         sh "echo $PASS | docker login -u $USER --password-stdin"
         sh 'docker push waqassaleem/java-maven-app:4.0'
         sh 'docker push localhost:90/java-maven-app:4.0'
