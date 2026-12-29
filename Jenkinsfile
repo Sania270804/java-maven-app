@@ -2,9 +2,11 @@ def gv
 
 pipeline {
     agent any
+
     tools {
-    maven 'maven-3.9'
+        maven 'maven-3.9'
     }
+
     stages {
         stage("init") {
             steps {
@@ -13,6 +15,7 @@ pipeline {
                 }
             }
         }
+
         stage("run test") {
             steps {
                 script {
@@ -20,6 +23,7 @@ pipeline {
                 }
             }
         }
+
         stage("build jar") {
             steps {
                 script {
@@ -27,6 +31,7 @@ pipeline {
                 }
             }
         }
+
         stage("build image") {
             steps {
                 script {
@@ -34,6 +39,7 @@ pipeline {
                 }
             }
         }
+
         stage("deploy") {
             steps {
                 script {
@@ -41,5 +47,5 @@ pipeline {
                 }
             }
         }
-    }   
+    }
 }
